@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opening note</title>
+<style>body{font-family:system-ui,sans-serif;max-width:32rem;margin:4rem auto;padding:0 1rem;color:#222}</style>
+</head>
+<body>
+<p id="msg">Opening in Obsidian...</p>
+<p><a id="go" href="#">Open it</a></p>
+<script>
+(function () {
+  // Short vault codes; anything else is used as the vault name as given.
+  var VAULTS = { g: "General Notes 2.0", z: "Zeus Ops", d: "DND Celestial Tears" };
+  var q = new URLSearchParams(location.search);
+  var f = q.get("f") || "";
+  var v = q.get("v") || "g";
+  v = VAULTS[v] || v;
+  var msg = document.getElementById("msg");
+  var go = document.getElementById("go");
+  if (!f) { msg.textContent = "No note given."; go.style.display = "none"; return; }
+  var url = "obsidian://open?vault=" + encodeURIComponent(v) + "&file=" + encodeURIComponent(f);
+  go.href = url;
+  go.textContent = "Open " + f;
+  location.href = url;
+})();
+</script>
+</body>
+</html>
